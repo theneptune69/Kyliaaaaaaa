@@ -1,0 +1,43 @@
+{
+  "subject": "Kylia",
+  "audio": "kylia-song.mp3",
+  "count": 6,
+  "photos": [
+    {
+      "index": 1,
+      "filename": "kylia1.jpg",
+      "path": "photos/kylia1.jpg",
+      "caption": "Frame 01"
+    },
+    {
+      "index": 2,
+      "filename": "kylia2.jpg",
+      "path": "photos/kylia2.jpg",
+      "caption": "Frame 02"
+    },
+    {
+      "index": 3,
+      "filename": "kylia3.jpg",
+      "path": "photos/kylia3.jpg",
+      "caption": "Frame 03"
+    },
+    {
+      "index": 4,
+      "filename": "kylia4.jpg",
+      "path": "photos/kylia4.jpg",
+      "caption": "Frame 04"
+    },
+    {
+      "index": 5,
+      "filename": "kylia5.jpg",
+      "path": "photos/kylia5.jpg",
+      "caption": "Frame 05"
+    },
+    {
+      "index": 6,
+      "filename": "kylia6.jpg",
+      "path": "photos/kylia6.jpg",
+      "caption": "Frame 06"
+    }
+  ]
+}

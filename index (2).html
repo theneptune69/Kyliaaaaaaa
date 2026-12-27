@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kylia — A Quiet Birthday Sanctuary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="motes-layer" id="motes-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">K</span>
+      <div>
+        <div class="brand-title">Kylia</div>
+        <div class="brand-sub">Birthday Sanctuary</div>
+      </div>
+    </div>
+    <nav class="nav-pills" aria-label="Sanctuary sections">
+      <button type="button" class="nav-pill active" data-view="gate">Gate</button>
+      <button type="button" class="nav-pill" data-view="gallery" disabled>Gallery</button>
+      <button type="button" class="nav-pill" data-view="picdrop" disabled>Lovely Pic</button>
+      <button type="button" class="nav-pill" data-view="vault" disabled>Mind Vault</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <!-- ==================== 1. OPENING LOVE GATE ==================== -->
+    <section id="view-gate" class="view active">
+      <div class="paper-card gate-card">
+        <div class="eyebrow">Private Edition • For Kylia</div>
+        <h1 class="editorial-title">Do you truly love me?</h1>
+        <p class="lead">
+          Before the sanctuary opens, answer softly. Every chapter—the Polaroid archive, the lovely pic drop, and the psychological vault—stays sealed until you say yes.
+        </p>
+
+        <div class="gate-status" id="gate-status">Waiting for your answer.</div>
+
+        <div class="gate-actions" id="gate-actions">
+          <button type="button" class="btn-yes" id="btn-yes">Yes</button>
+          <button type="button" class="btn-no" id="btn-no">No</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. EDITORIAL GALLERY & AUDIO ==================== -->
+    <section id="view-gallery" class="view">
+      <div class="section-header">
+        <div class="eyebrow">Chapter I • Polaroid &amp; Audio Archive</div>
+        <h2 class="editorial-title">Happy Birthday, Kylia</h2>
+        <p class="lead">
+          A calm collection of frames (<code>kylia1.jpg</code> through <code>kyliaN.jpg</code>) paired with <code>kylia-song.mp3</code>.
+        </p>
+      </div>
+
+      <!-- Audio Player -->
+      <div class="paper-card audio-bar">
+        <div class="audio-meta">
+          <div class="audio-title">Kylia — Birthday Theme</div>
+          <div class="audio-sub" id="audio-status">Local track: kylia-song.mp3</div>
+        </div>
+        <div class="audio-controls">
+          <button type="button" class="btn-soft" id="btn-audio-toggle">Play</button>
+          <input type="range" id="audio-seek" min="0" max="100" value="0" step="0.1" aria-label="Track progress" />
+          <span class="audio-time" id="audio-time">0:00 / 0:00</span>
+          <button type="button" class="btn-ghost" id="btn-audio-mute" aria-label="Mute or unmute">Mute</button>
+        </div>
+        <audio id="kylia-audio" src="kylia-song.mp3" preload="metadata"></audio>
+      </div>
+
+      <!-- Polaroid Strip (First 2–4 featured) + Full Gallery Grid -->
+      <div class="polaroid-row" id="polaroid-row"></div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+
+      <div class="next-row">
+        <button type="button" class="btn-yes" id="go-picdrop">Continue to Lovely Pic Drop →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. LOVELY PIC DROP SURPRISE UNLOCK ==================== -->
+    <section id="view-picdrop" class="view">
+      <div class="paper-card picdrop-card">
+        <div class="eyebrow">Chapter II • Private Unlock</div>
+        <h2 class="editorial-title">Send Your Lovely Pic</h2>
+        <p class="lead">
+          Choose a photo from your device to unlock the Mind Vault. Everything renders locally in your browser via <code>URL.createObjectURL</code> / <code>FileReader</code>—nothing is silently uploaded to unrequested servers.
+        </p>
+
+        <label class="dropzone" for="pic-input" id="dropzone">
+          <input type="file" id="pic-input" accept="image/*" hidden />
+          <div class="dropzone-inner">
+            <span class="drop-icon">✦</span>
+            <strong>Select a photo for Kylia’s vault</strong>
+            <small>JPG, PNG, or WEBP • Aspect-fit preview</small>
+          </div>
+        </label>
+
+        <div class="preview-wrap hidden" id="preview-wrap">
+          <div class="preview-frame">
+            <img id="preview-img" alt="Uploaded preview" />
+          </div>
+          <label class="caption-label" for="pic-caption">Optional note for this frame</label>
+          <input type="text" id="pic-caption" class="text-input" placeholder="e.g., Golden hour in my quietest mood" />
+          <div class="preview-actions">
+            <button type="button" class="btn-yes" id="btn-unlock-vault">Unlock Mind Vault</button>
+            <button type="button" class="btn-ghost" id="btn-copy-summary">Copy Confirmation Note</button>
+            <a class="btn-ghost" id="btn-download-note" download="kylia-birthday-note.txt">Download Note</a>
+          </div>
+          <p class="confirm-note" id="pic-confirm-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PSYCHOLOGICAL GAME SUITE ==================== -->
+    <section id="view-vault" class="view">
+      <div class="section-header">
+        <div class="eyebrow">Chapter III • Unlocked Mind Vault</div>
+        <h2 class="editorial-title">Three Calm Studies</h2>
+        <p class="lead">No timers, no buzzers—only quiet perception, memory, and archetype reflection.</p>
+      </div>
+
+      <div class="vault-grid">
+        <!-- Game 1: Pattern & Perception Matrix -->
+        <article class="paper-card game-card">
+          <div class="game-tag">01 • Visual Logic</div>
+          <h3>Pattern &amp; Perception Matrix</h3>
+          <p class="game-desc">Each row follows a quiet motif rule. Select the glyph that completes the final cell.</p>
+          <div class="matrix-grid" id="matrix-grid"></div>
+          <div class="choice-row" id="matrix-choices"></div>
+          <p class="game-feedback" id="matrix-feedback"></p>
+        </article>
+
+        <!-- Game 2: Word & Memory Resonance -->
+        <article class="paper-card game-card">
+          <div class="game-tag">02 • Associative Recall</div>
+          <h3>Word &amp; Memory Resonance</h3>
+          <p class="game-desc">Watch the sequence glow softly, then reconstruct its exact emotional order.</p>
+          <div class="word-stage" id="word-stage">
+            <button type="button" class="btn-soft" id="btn-show-seq">Reveal Sequence</button>
+          </div>
+          <div class="choice-row" id="word-choices"></div>
+          <div class="picked-strip" id="picked-strip"></div>
+          <div class="game-actions">
+            <button type="button" class="btn-ghost" id="btn-reset-seq">Clear</button>
+            <button type="button" class="btn-yes small" id="btn-check-seq">Verify Order</button>
+          </div>
+          <p class="game-feedback" id="word-feedback"></p>
+        </article>
+
+        <!-- Game 3: Mirror Choices -->
+        <article class="paper-card game-card wide">
+          <div class="game-tag">03 • Archetype Decoder</div>
+          <h3>Mirror Choices</h3>
+          <p class="game-desc">Four low-stakes prompts to reveal your calmest birthday archetype.</p>
+          <div id="mirror-questions" class="mirror-list"></div>
+          <div class="archetype-box hidden" id="archetype-box"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
